@@ -1,0 +1,12 @@
+{
+	"name": "TealFM scrobbler",
+	"version": "1.0.0",
+	"description": "Scrobbles and sets currently playing for teal.fm by writing records straight to the atproto PDS",
+	"homepage": "https://github.com/xaiyadev/luna-plugins",
+	"author": {
+		"name": "xaiyadev",
+		"url": "https://github.com/xaiyadev",
+		"avatarUrl": "https://github.com/xaiyadev.png"
+	},
+	"exports": "./src/index.ts"
+}

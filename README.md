@@ -1,5 +1,13 @@
 # Luna Plugins
 
+## Teal.fm scrobbler
+scrobble your streams into teal.fm
+
+### TODO:
+- [ ] currently using app password (maybe enough for this setup) should we swap?
+
+---
+
 This is a template & example of how to develop **[Tidal Luna](https://github.com/Inrixia/TidaLuna)** plugins.
 
 ## Getting Started
