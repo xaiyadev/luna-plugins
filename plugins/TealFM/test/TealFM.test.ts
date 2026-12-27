@@ -20,6 +20,8 @@ const session: Session = { did: "did:plc:alice", handle: "alice.test", pds: "htt
 /** Just the parts of a TIDAL track the plugin reads */
 const fakeTrack = (overrides: object = {}) =>
 	({
+		id: 1,
+		contentType: "track",
 		duration: 180.4,
 		url: "https://tidal.com/browse/track/1",
 		title: async () => "Song",
@@ -68,6 +70,13 @@ test("makePlay still works when MusicBrainz fails or the track has no album", as
 		musicServiceUri: "https://tidal.com",
 		playedTime: "2026-01-01T12:00:00.000Z",
 	});
+});
+
+test("makePlay builds the link itself when TIDAL has none", async () => {
+	for (const url of ["", undefined]) {
+		assert.equal((await makePlay(fakeTrack({ url, id: 42 }), playedAt)).originUri, "https://tidal.com/browse/track/42");
+		assert.equal((await makePlay(fakeTrack({ url, id: 42, contentType: "video" }), playedAt)).originUri, "https://tidal.com/browse/video/42");
+	}
 });
 
 test("scrobble creates a fm.teal.feed.play record", async () => {

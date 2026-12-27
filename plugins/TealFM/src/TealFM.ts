@@ -15,7 +15,7 @@ export type Play = {
 	releaseName?: string;
 	releaseMbId?: string;
 	isrc?: string;
-	originUri?: string;
+	originUri: string;
 	musicServiceUri: string;
 	submissionClientAgent: string;
 	/** When playback began */
@@ -45,6 +45,10 @@ const makeArtists = async (mediaItem: MediaItem): Promise<Play["artists"]> => {
 	return [...names].map((artistName) => delUndefined({ artistName, artistMbId: mbidUri(brainzIds.get(artistName.toLowerCase())) }));
 };
 
+// Tracks played from a playlist have an empty url in TIDAL's store
+// we use the id of the mediaplayer instead
+const trackUrl = ({ url, contentType, id }: MediaItem) => url || `https://tidal.com/browse/${contentType}/${id}`;
+
 export const makePlay = async (mediaItem: MediaItem, playedAt: Date): Promise<Play> => {
 	const album = await mediaItem.album();
 	return delUndefined({
@@ -55,7 +59,7 @@ export const makePlay = async (mediaItem: MediaItem, playedAt: Date): Promise<Pl
 		releaseName: await album?.title(),
 		releaseMbId: mbidUri(await optional(Promise.resolve(album?.brainzId()))),
 		isrc: await optional(mediaItem.isrc()),
-		originUri: mediaItem.url,
+		originUri: trackUrl(mediaItem),
 		musicServiceUri: "https://tidal.com",
 		submissionClientAgent: `luna-tealfm/${version}`,
 		playedTime: playedAt.toISOString(),
